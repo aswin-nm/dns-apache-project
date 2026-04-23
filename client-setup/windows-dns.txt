@@ -1,0 +1,39 @@
+Windows Client DNS Configuration
+
+Method 1: GUI
+
+1. Open Control Panel
+2. Network and Sharing Center
+3. Change adapter settings
+4. Right-click Ethernet → Properties
+5. Select: Internet Protocol Version 4 (IPv4)
+6. Click Properties
+
+7. Select: Use the following DNS server addresses
+
+Preferred DNS server: 192.168.1.50
+Alternate DNS server: 8.8.8.8
+
+Click OK → Close
+
+
+----------------------------------------
+
+Method 2: Command Prompt (Admin)
+
+# Set DNS server
+netsh interface ip set dns name="BSNL" static 192.168.1.50
+
+# Add secondary DNS
+netsh interface ip add dns name="BSNL" 8.8.8.8 index=2
+
+----------------------------------------
+
+# Verify
+ipconfig /all
+
+# Test
+nslookup dns1.dns-server.com
+ping dns1.dns-server.com
+dig dns1.dns-server.com
+

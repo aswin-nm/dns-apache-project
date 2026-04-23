@@ -1,0 +1,17 @@
+# Ubuntu Netplan DNS Configuration
+# File: /etc/netplan/00-installer-config.yaml
+
+# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:b4:7f:f2
+      set-name: ens33
+      nameservers:
+        addresses:
+          - 192.168.1.50
+  version: 2
+

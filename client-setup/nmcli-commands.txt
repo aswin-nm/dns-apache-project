@@ -1,0 +1,21 @@
+# Linux Clients (RHEL / Kali / Linux Mint / Rocky / AlmaLinux)
+
+# Show connections
+nmcli con show
+
+# Set DNS Server
+nmcli con mod "BSNL" ipv4.dns "192.168.1.50"
+
+# Ignore automatic DNS from DHCP
+nmcli con mod "BSNL" ipv4.ignore-auto-dns yes
+
+# Optional: set manual IP (if needed)
+nmcli con mod "BSNL" ipv4.method manual
+nmcli con mod "BSNL" ipv4.addresses 192.168.1.102/24
+nmcli con mod "BSNL" ipv4.gateway 192.168.1.1
+
+# Apply changes
+nmcli con up "BSNL"
+
+# Verify DNS
+nmcli dev show | grep DNS

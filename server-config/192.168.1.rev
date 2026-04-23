@@ -1,0 +1,13 @@
+$TTL 86400
+@   IN  SOA dns1.dns-server.com. admin.dns-server.com. (
+        2024032001
+        3600
+        1800
+        604800
+        86400
+)
+
+@       IN  NS      dns1.dns-server.com.
+
+50      IN  PTR     www.dns-server.com.
+60      IN  PTR     mail.dns-server.com.
